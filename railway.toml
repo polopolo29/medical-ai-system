@@ -1,0 +1,10 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "python main.py"
+
+[[services]]
+name = "web"
+[[services.ports]]
+port = 8000
