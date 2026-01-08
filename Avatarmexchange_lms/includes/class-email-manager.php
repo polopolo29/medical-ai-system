@@ -75,6 +75,69 @@ class Avatarmexchange_LMS_Email_Manager {
     }
 
     /**
+     * Send a custom email using the main template.
+     *
+     * @param string $to_email The recipient's email address.
+     * @param string $subject The email subject.
+     * @param string $content The raw HTML content for the email body.
+     */
+    public function send_custom_email( $to_email, $subject, $content ) {
+        $email_html = $this->get_email_template( $subject, $subject, $content );
+
+        $headers = array('Content-Type: text/html; charset=UTF-8');
+
+        wp_mail( $to_email, $subject, $email_html, $headers );
+    }
+
+    /**
+     * Send a notification about a new lesson.
+     *
+     * @param string $to_email The recipient's email address.
+     * @param string $display_name The user's display name.
+     * @param string $lesson_title The title of the new lesson.
+     * @param string $lesson_url The URL of the new lesson.
+     * @param string $course_title The title of the course.
+     */
+    public function send_new_lesson_email( $to_email, $display_name, $lesson_title, $lesson_url, $course_title ) {
+        $subject = sprintf( __( 'New Lesson Published: %s', 'avatarmexchange-lms' ), $lesson_title );
+        $header_title = __( 'New Content Available!', 'avatarmexchange-lms' );
+
+        $message_body = '<h3>' . sprintf( __( 'Hello %s,', 'avatarmexchange-lms' ), esc_html( $display_name ) ) . '</h3>';
+        $message_body .= '<p>' . sprintf( __( 'A new lesson has just been published in your course, "%s".', 'avatarmexchange-lms' ), esc_html( $course_title ) ) . '</p>';
+        $message_body .= '<p><strong>' . esc_html( $lesson_title ) . '</strong></p>';
+        $message_body .= '<p>' . __( 'Click the button below to view the new lesson now.', 'avatarmexchange-lms' ) . '</p>';
+        $message_body .= '<p><a href="' . esc_url( $lesson_url ) . '" class="button">' . __( 'View Lesson', 'avatarmexchange-lms' ) . '</a></p>';
+
+        $email_html = $this->get_email_template( $subject, $header_title, $message_body );
+
+        $headers = array('Content-Type: text/html; charset=UTF-8');
+
+        wp_mail( $to_email, $subject, $email_html, $headers );
+    }
+
+    /**
+     * Send an inactivity reminder email.
+     *
+     * @param string $to_email The recipient's email address.
+     * @param string $display_name The user's display name.
+     */
+    public function send_inactivity_reminder_email( $to_email, $display_name ) {
+        $subject = __( 'We miss you!', 'avatarmexchange-lms' );
+        $header_title = __( 'Time to Continue Your Journey', 'avatarmexchange-lms' );
+
+        $message_body = '<h3>' . sprintf( __( 'Hello %s,', 'avatarmexchange-lms' ), esc_html( $display_name ) ) . '</h3>';
+        $message_body .= '<p>' . __( 'It\'s been a while since we last saw you. We wanted to check in and encourage you to continue with your course.', 'avatarmexchange-lms' ) . '</p>';
+        $message_body .= '<p>' . __( 'Every lesson is a step towards your transformation. Don\'t lose the momentum!', 'avatarmexchange-lms' ) . '</p>';
+        $message_body .= '<p><a href="' . esc_url( get_home_url() ) . '" class="button">' . __( 'Continue Learning', 'avatarmexchange-lms' ) . '</a></p>'; // Ideally, this would link to their last lesson
+
+        $email_html = $this->get_email_template( $subject, $header_title, $message_body );
+
+        $headers = array('Content-Type: text/html; charset=UTF-8');
+
+        wp_mail( $to_email, $subject, $email_html, $headers );
+    }
+
+    /**
      * Load and populate the main email template.
      *
      * @param string $subject The email subject.
