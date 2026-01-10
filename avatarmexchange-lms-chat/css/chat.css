@@ -1,0 +1,132 @@
+/* Estilos generales del contenedor del chat */
+#ame-chat-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+/* Ícono para abrir el chat */
+#ame-chat-launcher {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease-in-out;
+}
+
+#ame-chat-launcher:hover {
+    transform: scale(1.1);
+}
+
+#ame-chat-launcher svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+/* Ventana principal del chat */
+#ame-chat-window {
+    width: 350px;
+    max-width: 90vw;
+    height: 500px;
+    max-height: 80vh;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity 0.3s, transform 0.3s;
+    transform-origin: bottom right;
+}
+
+/* Header del chat */
+#ame-chat-header {
+    padding: 15px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#ame-chat-close {
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Contenedor de mensajes */
+#ame-chat-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Burbujas de mensajes */
+.ame-chat-message {
+    max-width: 85%;
+    padding: 10px 15px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.ame-bot-message {
+    background-color: #f1f0f0;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+/* Estilos para el video incrustado */
+.ame-chat-video-embed {
+    width: 100%;
+    height: 400px; /* Altura ajustada para el formato de Instagram */
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* Contenedor de opciones */
+#ame-chat-options {
+    padding: 10px;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ame-chat-option {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffffff;
+    border: 2px solid #667eea;
+    color: #667eea;
+    border-radius: 20px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.ame-chat-option:hover {
+    background-color: #667eea;
+    color: #ffffff;
+}
+
+/* Clases para ocultar y mostrar elementos */
+.hidden {
+    display: none !important;
+    opacity: 0;
+    transform: scale(0.9);
+}
